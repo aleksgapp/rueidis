@@ -1,0 +1,33 @@
+[
+  {
+    "type": "move",
+    "external_file": ".drone.yml",
+    "generated_file": "configs/drone.yaml",
+    "sha256": "3271cbf743a7dcb48313e60e0073380b077eecd03d5d161988a7f96478360b9e",
+    "permit_modification": true
+  },
+  {
+    "type": "move",
+    "external_file": "Makefile",
+    "generated_file": "configs/Makefile",
+    "sha256": "c51fc45c9664bc46213efa1211b3bd0478ac728fccc061f03bf47cbad2a186a2"
+  },
+  {
+    "type": "move",
+    "external_file": ".github/renovate.json",
+    "generated_file": "configs/renovate/renovate.json",
+    "sha256": "c69938dcd8b7e7e6468c9af793bb17105073c322be4a6b3d72f9d44fcbb60ac7"
+  },
+  {
+    "type": "move",
+    "external_file": ".gitignore",
+    "generated_file": ".gitignore",
+    "sha256": "eab8afd0d0317b125bc852d92a477edffbff453aa506751b38cf8ac66d55f868"
+  },
+  {
+    "type": "move",
+    "external_file": ".github/CODEOWNERS",
+    "generated_file": "CODEOWNERS",
+    "sha256": "f388d9a6b82e84683158c27f15d5f4c1131555a09a8b9c8ef2e7926ad16ec14a"
+  }
+]

@@ -1,0 +1,17 @@
+FILE configs/github/repo_info.yaml *github.repoInfo
+CODEC configs/github/repo_info.yaml *plainyaml.Codec[interface {}]
+
+FILE configs/drone.yaml *droneci.Config
+CODEC configs/drone.yaml *droneci.Codec
+
+FILE configs/Makefile *makefile.Makefile
+CODEC configs/Makefile *makefile.Codec
+
+FILE configs/renovate/renovate.json *renovatedata.Config
+CODEC configs/renovate/renovate.json *renovate.Codec
+
+FILE .gitignore []string
+CODEC .gitignore *plainfile.Codec
+
+FILE CODEOWNERS []string
+CODEC CODEOWNERS *plainfile.Codec
