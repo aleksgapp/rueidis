@@ -5,6 +5,7 @@ import (
 	"github.com/redis/rueidis"
 	"github.com/redis/rueidis/rueidishook"
 	"github.snooguts.net/reddit-go/rueidisbp/internal/metrics"
+	"time"
 )
 
 type ClientOption func(options *rueidis.ClientOption)
@@ -91,6 +92,61 @@ func WithBlockingPoolSize(size int) ClientOption {
 func WithBlockingPipelineSize(size int) ClientOption {
 	return func(options *rueidis.ClientOption) {
 		options.BlockingPipeline = size
+	}
+}
+
+// WithRingScaleEachConn sets the size of the ring buffer in each connection to (2 ^ scale).
+// The default is rueidis.DefaultRingScale, which results into having a ring of size 2^10 for each connection.
+// Reduce this value can reduce the memory consumption of each connection at the cost of potential throughput degradation.
+// Values smaller than 8 is typically not recommended.
+func WithRingScaleEachConn(scale int) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.RingScaleEachConn = scale
+	}
+}
+
+// WithReadBufferEachConn sets the size of the bufio.NewReaderSize for each connection, default to DefaultReadBuffer (0.5 MiB).
+func WithReadBufferEachConn(bufferSize int) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.ReadBufferEachConn = bufferSize
+	}
+}
+
+// WithWriteBufferEachConn is the size of the bufio.NewWriterSize for each connection, default to DefaultWriteBuffer (0.5 MiB).
+func WithWriteBufferEachConn(bufferSize int) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.ReadBufferEachConn = bufferSize
+	}
+}
+
+// WithKeepAlive sets Dialer.KeepAlive interval used to detect an unresponsive idle tcp connection.
+// OS takes at least (tcp_keepalive_probes+1)*Dialer.KeepAlive time to conclude an idle connection to be unresponsive.
+// For example: DefaultTCPKeepAlive = 1s and the default of tcp_keepalive_probes on Linux is 9.
+// Therefore, it takes at least 10s to kill an idle and unresponsive tcp connection on Linux by default.
+// Defaults to rueidis.DefaultTCPKeepAlive (1s). Dialer.KeepAlive also doubles as the periodic ping interval.
+func WithKeepAlive(keepAlive time.Duration) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.Dialer.KeepAlive = keepAlive
+	}
+}
+
+// WithDialTimeout sets Dialer.Timeout used to time out connection attempts to redis.
+// The default is rueidis.DefaultDialTimeout (5s)
+func WithDialTimeout(timeout time.Duration) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.Dialer.Timeout = timeout
+	}
+}
+
+// WithConnWriteTimeout sets the read/write timeout for each connection. If specified,
+// it is used to control the maximum duration waits for responses to pipeline commands.
+// Also, ConnWriteTimeout is applied net.Conn.SetDeadline and periodic PING to redis
+// Since the Dialer.KeepAlive will not be triggered if there is data in the outgoing buffer,
+// ConnWriteTimeout should be set in order to detect local congestion or unresponsive redis server.
+// This default is ClientOption.Dialer.KeepAlive * (9+1), where 9 is the default of tcp_keepalive_probes on Linux.
+func WithConnWriteTimeout(timeout time.Duration) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.ConnWriteTimeout = timeout
 	}
 }
 
