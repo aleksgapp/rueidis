@@ -1,5 +1,5 @@
-FILE configs/github/repo_info.yaml *github.repoInfo
-CODEC configs/github/repo_info.yaml *plainyaml.Codec[interface {}]
+FILE configs/github/repo_info.yaml *githubdata.Repo
+CODEC configs/github/repo_info.yaml *githubdata.RepoCodec
 
 FILE configs/drone.yaml *droneci.Config
 CODEC configs/drone.yaml *droneci.Codec
@@ -10,8 +10,8 @@ CODEC configs/Makefile *makefile.Codec
 FILE configs/renovate/renovate.json *renovatedata.Config
 CODEC configs/renovate/renovate.json *renovate.Codec
 
-FILE .gitignore []string
-CODEC .gitignore *plainfile.Codec
+FILE configs/github/CODEOWNERS *githubdata.CodeOwners
+CODEC configs/github/CODEOWNERS *githubdata.CodeOwnersCodec
 
-FILE CODEOWNERS []string
-CODEC CODEOWNERS *plainfile.Codec
+FILE configs/github/.gitignore *githubdata.GitIgnore
+CODEC configs/github/.gitignore *githubdata.GitIgnoreCodec
