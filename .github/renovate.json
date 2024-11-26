@@ -7,10 +7,10 @@
   ],
   "ignorePaths": [
     ".drone.yml",
-    ".github/CODEOWNERS",
     ".github/renovate.json",
     ".gitignore",
     ".reddit/**",
+    "CODEOWNERS",
     "Makefile"
   ]
 }

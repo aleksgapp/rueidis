@@ -3,6 +3,12 @@ module github.snooguts.net/reddit-go/rueidisbp/infrared
 go 1.22.6
 
 require (
+	github.snooguts.net/reddit-go/infrared-domain-github v1.0.1
+	github.snooguts.net/reddit-go/infrared-domain-go-library v0.1.1
+	github.snooguts.net/reddit-go/infrared-generator v0.19.10
+)
+
+require (
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
@@ -32,23 +38,22 @@ require (
 	github.com/prometheus/client_model v0.6.1 // indirect
 	github.com/prometheus/common v0.59.1 // indirect
 	github.com/prometheus/procfs v0.15.1 // indirect
+	github.com/reddit/achilles-sdk-api v1.1.1 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	github.snooguts.net/reddit-go/baseplate/v2 v2.3.5 // indirect
 	github.snooguts.net/reddit-go/chantex v0.0.0-20240723163625-e354fdf7dbb7 // indirect
-	github.snooguts.net/reddit-go/devx-infrared-defaults v0.4.7 // indirect
-	github.snooguts.net/reddit-go/infrared-crds v0.9.10 // indirect
-	github.snooguts.net/reddit-go/infrared-generator v0.18.24 // indirect
+	github.snooguts.net/reddit-go/infrared-crds v0.14.1 // indirect
+	github.snooguts.net/reddit-go/infrared-domain-baseplate v1.0.3 // indirect
 	github.snooguts.net/reddit-go/snoodevlib v0.2.4 // indirect
-	github.snooguts.net/reddit/achilles-sdk-api v1.0.0 // indirect
 	go.opentelemetry.io/otel v1.30.0 // indirect
 	go.opentelemetry.io/otel/trace v1.30.0 // indirect
 	golang.org/x/exp v0.0.0-20240909161429-701f63a606c0 // indirect
-	golang.org/x/net v0.29.0 // indirect
+	golang.org/x/net v0.31.0 // indirect
 	golang.org/x/oauth2 v0.23.0 // indirect
-	golang.org/x/sys v0.25.0 // indirect
-	golang.org/x/term v0.24.0 // indirect
-	golang.org/x/text v0.18.0 // indirect
-	golang.org/x/time v0.6.0 // indirect
+	golang.org/x/sys v0.27.0 // indirect
+	golang.org/x/term v0.26.0 // indirect
+	golang.org/x/text v0.20.0 // indirect
+	golang.org/x/time v0.8.0 // indirect
 	google.golang.org/protobuf v1.34.2 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect

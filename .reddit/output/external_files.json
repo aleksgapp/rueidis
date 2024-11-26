@@ -3,31 +3,30 @@
     "type": "move",
     "external_file": ".drone.yml",
     "generated_file": "configs/drone.yaml",
-    "sha256": "3271cbf743a7dcb48313e60e0073380b077eecd03d5d161988a7f96478360b9e",
-    "permit_modification": true
+    "content_sha256": "73c05d6a94e95966519e8a63f84e0875376b38f86e113a3b6796ba2f2b37cbef"
   },
   {
     "type": "move",
     "external_file": "Makefile",
     "generated_file": "configs/Makefile",
-    "sha256": "c51fc45c9664bc46213efa1211b3bd0478ac728fccc061f03bf47cbad2a186a2"
+    "sha256": "03c17ccc42769c257381208cad36ddd1a846e62b51e0c9ae7aeb030ccbbbb25f"
   },
   {
     "type": "move",
     "external_file": ".github/renovate.json",
     "generated_file": "configs/renovate/renovate.json",
-    "sha256": "c69938dcd8b7e7e6468c9af793bb17105073c322be4a6b3d72f9d44fcbb60ac7"
+    "sha256": "ad01c0c21c0caaf1413c09fcf5b1308016d2b3c8116d91a66b4c838fd6b7ad34"
+  },
+  {
+    "type": "move",
+    "external_file": "CODEOWNERS",
+    "generated_file": "configs/github/CODEOWNERS",
+    "sha256": "2323d2cb8d895168591c15f2510a88b5beb019babb43348460fb8cfc7994af80"
   },
   {
     "type": "move",
     "external_file": ".gitignore",
-    "generated_file": ".gitignore",
-    "sha256": "eab8afd0d0317b125bc852d92a477edffbff453aa506751b38cf8ac66d55f868"
-  },
-  {
-    "type": "move",
-    "external_file": ".github/CODEOWNERS",
-    "generated_file": "CODEOWNERS",
-    "sha256": "f388d9a6b82e84683158c27f15d5f4c1131555a09a8b9c8ef2e7926ad16ec14a"
+    "generated_file": "configs/github/.gitignore",
+    "sha256": "91d75b4f862a060c7742117e1288481d9e838dc029a13039bf4e06dc557c51db"
   }
 ]

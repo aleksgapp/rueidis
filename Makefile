@@ -22,7 +22,7 @@ fmt:
 
 .PHONY: generate
 generate:
-	go run -C infrared github.snooguts.net/reddit-go/infrared-generator/cmd/infragen --dir ..
+	go run -C infrared -mod=readonly github.snooguts.net/reddit-go/infrared-generator/cmd/infragen --dir ..
 
 .PHONY: test
 test:
