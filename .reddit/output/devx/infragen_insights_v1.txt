@@ -1,17 +1,17 @@
-FILE configs/github/repo_info.yaml *githubdata.Repo
-CODEC configs/github/repo_info.yaml *githubdata.RepoCodec
+FILE configs/Makefile *makefile.Makefile
+CODEC configs/Makefile *makefile.Codec
 
 FILE configs/drone.yaml *droneci.Config
 CODEC configs/drone.yaml *droneci.Codec
 
-FILE configs/Makefile *makefile.Makefile
-CODEC configs/Makefile *makefile.Codec
-
-FILE configs/renovate/renovate.json *renovatedata.Config
-CODEC configs/renovate/renovate.json *renovate.Codec
+FILE configs/github/.gitignore *githubdata.GitIgnore
+CODEC configs/github/.gitignore *githubdata.GitIgnoreCodec
 
 FILE configs/github/CODEOWNERS *githubdata.CodeOwners
 CODEC configs/github/CODEOWNERS *githubdata.CodeOwnersCodec
 
-FILE configs/github/.gitignore *githubdata.GitIgnore
-CODEC configs/github/.gitignore *githubdata.GitIgnoreCodec
+FILE configs/github/repo_info.yaml *githubdata.Repo
+CODEC configs/github/repo_info.yaml *githubdata.RepoCodec
+
+FILE configs/renovate/renovate.json *renovatedata.Config
+CODEC configs/renovate/renovate.json *renovate.Codec

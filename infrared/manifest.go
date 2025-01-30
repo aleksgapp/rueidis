@@ -1,10 +1,11 @@
 package infrared
 
 import (
+	"github.snooguts.net/reddit-go/infrared-domain-droneci/droneci"
 	"github.snooguts.net/reddit-go/infrared-domain-github/github"
 	"github.snooguts.net/reddit-go/infrared-domain-go-library/golib"
+	"github.snooguts.net/reddit-go/infrared-domain-renovate/renovate"
 	"github.snooguts.net/reddit-go/infrared-generator/domains/infrared/infraredci"
-	"github.snooguts.net/reddit-go/infrared-generator/domains/renovate"
 	"github.snooguts.net/reddit-go/infrared-generator/infragen"
 	"github.snooguts.net/reddit-go/infrared-generator/infragen/unstable/infragenmain"
 )
@@ -26,7 +27,7 @@ func Generate(gen *infragen.Generator) {
 	)
 	github.GitIgnoreForRoot(gen).IgnorePatterns(golib.GitIgnoreCommon...)
 
-	gen.Drone().Add(
+	droneci.For(gen).Add(
 		infraredci.NewCodegenCheckPipeline("Infrared v2"),
 	)
 }
