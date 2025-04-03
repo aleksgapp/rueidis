@@ -9,7 +9,7 @@
     "type": "move",
     "external_file": ".drone.yml",
     "generated_file": "configs/drone.yaml",
-    "content_sha256": "7aab49c2c6ad5cbe9a627144387ef6b8cb9ae356090a27aca1db0a75e8e056e5"
+    "content_sha256": "45f48d43ab3d5a438cda45a250d1da23ae811322f374ca3bb4d6b5e61675fafb"
   },
   {
     "type": "move",

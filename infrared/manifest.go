@@ -20,7 +20,7 @@ func Generate(gen *infragen.Generator) {
 		github.WithWorkdayTeam("RT1093", "Core Platform"),
 	)
 
-	golib.New(gen)
+	golib.New(gen, golib.WithBackwardsCompatibilityCheck(false))
 	renovate.NewConfig(gen)
 	github.CodeOwnersFor(gen).AddOwners(
 		github.RootOwners("@reddit-go/core-platform", "@reddit-go/storage"),
