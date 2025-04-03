@@ -1,16 +1,16 @@
 module github.snooguts.net/reddit-go/rueidisbp
 
-go 1.22.0
+go 1.23.0
 
 require (
 	github.com/alicebob/miniredis/v2 v2.33.0
 	github.com/prometheus/client_golang v1.20.3
-	github.com/redis/rueidis v1.0.55
-	github.com/redis/rueidis/mock v1.0.46
-	github.com/redis/rueidis/rueidishook v1.0.45
+	github.com/redis/rueidis v1.0.56
+	github.com/redis/rueidis/mock v1.0.56
+	github.com/redis/rueidis/rueidishook v1.0.56
 	github.com/stretchr/testify v1.9.0
 	github.snooguts.net/reddit-go/baseplate/v2 v2.3.5
-	go.uber.org/mock v0.4.0
+	go.uber.org/mock v0.5.0
 )
 
 require (
@@ -24,7 +24,7 @@ require (
 	github.com/prometheus/common v0.59.1 // indirect
 	github.com/prometheus/procfs v0.15.1 // indirect
 	github.com/yuin/gopher-lua v1.1.1 // indirect
-	golang.org/x/sys v0.30.0 // indirect
+	golang.org/x/sys v0.31.0 // indirect
 	google.golang.org/protobuf v1.34.2 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
