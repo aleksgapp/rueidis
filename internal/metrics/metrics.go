@@ -73,4 +73,30 @@ var (
 		Name: "rueidis_local_cache_miss_count",
 		Help: "total local cache misses",
 	}, []string{ClientNameLabel})
+
+	// Lock-specific metrics
+	LockLatencySeconds = promauto.With(GlobalRegistry).NewHistogramVec(
+		prometheus.HistogramOpts{
+			Name:    "rueidis_lock_latency_seconds",
+			Help:    "lock operation latency histogram",
+			Buckets: metricsbp.DefaultLatencyBuckets,
+		},
+		[]string{ClientNameLabel, "lock_operation", SuccessLabel},
+	)
+
+	LockActiveRequests = promauto.With(GlobalRegistry).NewGaugeVec(
+		prometheus.GaugeOpts{
+			Name: "rueidis_lock_active_requests",
+			Help: "total lock requests that are in-flight",
+		},
+		[]string{ClientNameLabel, "lock_operation"},
+	)
+
+	LockRequestsTotal = promauto.With(GlobalRegistry).NewCounterVec(
+		prometheus.CounterOpts{
+			Name: "rueidis_lock_requests_total",
+			Help: "total lock request counter",
+		},
+		[]string{ClientNameLabel, "lock_operation", SuccessLabel},
+	)
 )

@@ -5,9 +5,9 @@ go 1.23.0
 require (
 	github.com/alicebob/miniredis/v2 v2.33.0
 	github.com/prometheus/client_golang v1.20.3
-	github.com/redis/rueidis v1.0.56
-	github.com/redis/rueidis/mock v1.0.56
-	github.com/redis/rueidis/rueidishook v1.0.56
+	github.com/redis/rueidis v1.0.64
+	github.com/redis/rueidis/mock v1.0.64
+	github.com/redis/rueidis/rueidishook v1.0.64
 	github.com/stretchr/testify v1.9.0
 	github.snooguts.net/reddit-go/baseplate/v2 v2.3.5
 	go.uber.org/mock v0.5.0
