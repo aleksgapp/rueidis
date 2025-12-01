@@ -2,10 +2,11 @@ package rueidisbp
 
 import (
 	"context"
+	"time"
+
 	"github.com/redis/rueidis"
 	"github.com/redis/rueidis/rueidishook"
 	"github.snooguts.net/reddit-go/rueidisbp/internal/metrics"
-	"time"
 )
 
 type ClientOption func(options *rueidis.ClientOption)
@@ -147,6 +148,18 @@ func WithDialTimeout(timeout time.Duration) ClientOption {
 func WithConnWriteTimeout(timeout time.Duration) ClientOption {
 	return func(options *rueidis.ClientOption) {
 		options.ConnWriteTimeout = timeout
+	}
+}
+
+// WithReadNodeSelector returns index of node selected for a read only command.
+// If set, ReadNodeSelector is prioritized over ReplicaSelector.
+// If the returned index is out of range, the primary node will be selected.
+// The function is called only when SendToReplicas returns true.
+// Each NodeInfo must not be modified.
+// NOTE: This function can't be used with ReplicaSelector option.
+func WithReadNodeSelector(selector func(slot uint16, nodes []rueidis.NodeInfo) int) ClientOption {
+	return func(options *rueidis.ClientOption) {
+		options.ReadNodeSelector = selector
 	}
 }
 
